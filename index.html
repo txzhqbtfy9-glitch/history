@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>역사 전공 웹페이지 — 기억과 통찰</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#2f6f4e;
+      --accent2:#4b8b6a;
+      --panel:#ffffff;
+      --muted:#555;
+      --bg:#f6faf5;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Nanum Gothic',sans-serif;
+      background:var(--bg);
+      color:#222;
+      line-height:1.6;
+    }
+    header{
+      position:fixed;
+      top:0;left:0;right:0;
+      height:64px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      color:#fff;
+      padding:0 20px;
+      z-index:50;
+    }
+    header nav a{
+      color:#fff;text-decoration:none;margin-left:16px;font-weight:600;font-size:14px;
+    }
+    main{margin-top:64px}
+    section.full{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:60px 20px;}
+    .container{width:100%;max-width:var(--max-width);}
+    .card{
+      background:var(--panel);padding:28px;border-radius:14px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.05);
+    }
+    h2.section-title{color:var(--accent);margin-top:0}
+    p.muted{color:var(--muted)}
+    ul{line-height:1.7}
+    .hero{
+      background:linear-gradient(180deg,rgba(75,139,106,0.1),rgba(255,255,255,0.6));
+      border-radius:18px;
+      padding:48px;
+      display:flex;flex-direction:column;align-items:flex-start;
+      box-shadow:0 10px 30px rgba(0,0,0,0.05);
+    }
+    .hero h1{font-family:'Playfair Display';color:var(--accent);margin-bottom:10px;font-size:40px}
+    .hero p{max-width:700px;color:var(--muted)}
+    .btn{padding:10px 16px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--accent);color:#fff}
+    .timeline{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+    .timeline-item{background:#fff;border-left:6px solid var(--accent2);padding:12px 16px;border-radius:10px}
+    .timeline-item .year{font-weight:800;color:var(--accent2);margin-bottom:6px}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+    .person{background:#fff;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .2s}
+    .person:hover{transform:translateY(-5px)}
+    .person img{width:100%;height:140px;object-fit:cover}
+    .person h4{text-align:center;margin:8px 0 4px}
+    .person p{text-align:center;color:var(--muted);margin:0 0 8px;font-size:13px}
+    .modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,0.6);z-index:200}
+    .modal.open{display:grid}
+    .modal-content{background:#fff;border-radius:12px;padding:20px;max-width:600px;width:90%}
+    .quiz{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+    .choice{padding:10px;border:1px solid #ccc;border-radius:8px;cursor:pointer}
+    .choice.correct{background:#e4f8e4;border-color:#3c8f55}
+    .choice.wrong{background:#fbeaea;border-color:#d24b4b}
+    footer{text-align:center;padding:24px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">역사 전공 웹페이지</div>
+    <nav>
+      <a href="#problem">문제 의식</a>
+      <a href="#idea">핵심 아이디어</a>
+      <a href="#implement">구현 내용</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 메인 소개 -->
+    <section class="full" id="home">
+      <div class="container hero">
+        <h1>기억과 통찰: 역사를 배우는 새로운 방식</h1>
+        <p>"역사를 잊은 민족에게 미래는 없다" — 이 웹페이지는 역사를 단순한 암기가 아닌, 현재를 이해하고 미래를 준비하는 도구로 바라봅니다.</p>
+        <div style="margin-top:16px;">
+          <a class="btn primary" href="#problem">문제 의식 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 문제 의식 -->
+    <section class="full" id="problem">
+      <div class="container card">
+        <h2 class="section-title">1) 문제 의식</h2>
+        <p class="muted">현대 사회의 빠른 변화 속에서 과거에 대한 관심은 점점 줄어들고 있습니다. 역사 지식이 단순 암기에 머물면 사회적 통찰력과 비판적 사고가 약화됩니다.</p>
+        <ul>
+          <li>역사는 과거가 아니라 현재와 미래를 연결하는 지식입니다.</li>
+          <li>기존 학습은 암기 중심 — 체험형으로의 전환 필요.</li>
+          <li>참여형, 시각화 콘텐츠 부족으로 흥미 유발이 어려움.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 핵심 아이디어 -->
+    <section class="full" id="idea">
+      <div class="container card">
+        <h2 class="section-title">2) 핵심 아이디어</h2>
+        <p class="muted">스토리텔링과 인터랙션 중심의 역사 학습으로, 사용자가 역사를 ‘배우는 것’에서 ‘느끼는 것’으로 확장하도록 설계합니다.</p>
+        <ul>
+          <li>인물 중심의 이야기로 사건의 맥락 이해</li>
+          <li>시대별 타임라인을 통한 변화 시각화</li>
+          <li>퀴즈·참여 게시판으로 능동적 학습 유도</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 구현 내용 -->
+    <section class="full" id="implement">
+      <div class="container card">
+        <h2 class="section-title">3) 웹페이지에서 구현한 내용</h2>
+        <p>타임라인, 인물 갤러리, 퀴즈 기능을 통해 역사를 흥미롭게 체험할 수 있습니다.</p>
+
+        <!-- 타임라인 -->
+        <h3>① 시대별 주요 사건 타임라인</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="year">1392</div>
+            <div class="desc">조선 건국 — 새로운 유교 중심 국가로서 사회 제도 정비 시작</div>
+          </div>
+          <div class="timeline-item">
+            <div class="year">1894</div>
+            <div class="desc">갑오개혁 — 근대화의 시작을 알린 제도 개편</div>
+          </div>
+          <div class="timeline-item">
+            <div class="year">1919</div>
+            <div class="desc">3·1 운동 — 민족 자결의 정신으로 독립운동 확산</div>
+          </div>
+          <div class="timeline-item">
+            <div class="year">1945</div>
+            <div class="desc">광복 — 일제로부터의 해방과 새로운 대한민국의 시작</div>
+          </div>
+        </div>
+
+        <!-- 인물 갤러리 -->
+        <h3 style="margin-top:40px;">② 역사 인물 갤러리</h3>
+        <div class="gallery">
+          <div class="person" data-name="세종대왕" data-desc="훈민정음을 창제하여 백성들의 의사소통을 가능하게 한 조선의 성군.">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Sejong_the_Great.jpg/400px-Sejong_the_Great.jpg" alt="세종대왕">
+            <h4>세종대왕</h4>
+            <p>조선 4대 왕</p>
+          </div>
+          <div class="person" data-name="신사임당" data-desc="예술과 교육에 힘쓴 현모양처의 상징으로, 여성의 교양과 자율적 교육을 강조했다.">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/77/Shin_Saimdang.jpg" alt="신사임당">
+            <h4>신사임당</h4>
+            <p>조선 시대 예술가</p>
+          </div>
+          <div class="person" data-name="안중근" data-desc="을사늑약 이후 민족의 독립을 위해 이토 히로부미를 처단한 독립운동가.">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/64/Ahn_Jung-geun_portrait.jpg" alt="안중근">
+            <h4>안중근</h4>
+            <p>독립운동가</p>
+          </div>
+        </div>
+
+        <!-- 퀴즈 -->
+        <h3 style="margin-top:40px;">③ 역사 퀴즈</h3>
+        <div class="quiz">
+          <div class="q">1. 한글을 창제한 왕은 누구일까요?</div>
+          <div class="choice" data-answer="세종대왕">세종대왕</div>
+          <div class="choice">태조 이성계</div>
+          <div class="choice">정조</div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 역사 전공 웹페이지 | 기억과 통찰의 공간
+  </footer>
+
+  <div class="modal" id="personModal">
+    <div class="modal-content">
+      <h3 id="modalName"></h3>
+      <p id="modalDesc"></p>
+      <button class="btn primary" onclick="closeModal()">닫기</button>
+    </div>
+  </div>
+
+  <script>
+    // 인물 갤러리 모달
+    const people=document.querySelectorAll('.person');
+    const modal=document.getElementById('personModal');
+    const modalName=document.getElementById('modalName');
+    const modalDesc=document.getElementById('modalDesc');
+    people.forEach(p=>{
+      p.addEventListener('click',()=>{
+        modal.classList.add('open');
+        modalName.textContent=p.dataset.name;
+        modalDesc.textContent=p.dataset.desc;
+      });
+    });
+    function closeModal(){modal.classList.remove('open');}
+
+    // 퀴즈 정답 확인
+    const choices=document.querySelectorAll('.choice');
+    choices.forEach(c=>{
+      c.addEventListener('click',()=>{
+        choices.forEach(x=>x.classList.remove('correct','wrong'));
+        if(c.dataset.answer==="세종대왕"){c.classList.add('correct');}
+        else{c.classList.add('wrong');}
+      });
+    });
+  </script>
+</body>
+</html>
